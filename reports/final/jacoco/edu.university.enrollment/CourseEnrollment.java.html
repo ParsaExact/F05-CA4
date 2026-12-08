@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CourseEnrollment.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Course Enrollment Testing Lab</a> &gt; <a href="index.source.html" class="el_package">edu.university.enrollment</a> &gt; <span class="el_source">CourseEnrollment.java</span></div><h1>CourseEnrollment.java</h1><pre class="source lang-java linenums">package edu.university.enrollment;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Deque;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
+/** Stateful enrollment, capacity, payment, wait-list and cancellation workflow. */
+public class CourseEnrollment {
+<span class="fc" id="L14">    public enum Status { NEW, PENDING_PAYMENT, ENROLLED, WAITLISTED, LOCKED, CANCELLED, REJECTED }</span>
+<span class="fc" id="L15">    public enum RegistrationResult { PAYMENT_REQUIRED, WAITLISTED, REJECTED, ALREADY_PROCESSED }</span>
+<span class="fc" id="L16">    public enum PaymentResult { PAID, FAILED, LOCKED, NOT_PAYABLE }</span>
+<span class="fc" id="L17">    public enum CancelResult { CANCELLED, REFUNDED, NOT_CANCELLABLE }</span>
+
+    private static final int MAX_FAILED_ATTEMPTS = 3;
+    private static final int LOCK_DURATION_MINUTES = 15;
+
+    private final int capacity;
+    private final long basePrice;
+    private final boolean advancedCourse;
+<span class="fc" id="L25">    private final Map&lt;String, EnrollmentRecord&gt; records = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L26">    private final Deque&lt;String&gt; waitlist = new ArrayDeque&lt;&gt;();</span>
+<span class="fc" id="L27">    private final List&lt;String&gt; auditLog = new ArrayList&lt;&gt;();</span>
+
+    private static final class EnrollmentRecord {
+        private final Participant participant;
+        private final long payableAmount;
+        private Status status;
+        private int failedAttempts;
+        private long lockedUntilEpochMinute;
+
+<span class="fc" id="L36">        private EnrollmentRecord(Participant participant, long payableAmount, Status status) {</span>
+<span class="fc" id="L37">            this.participant = participant;</span>
+<span class="fc" id="L38">            this.payableAmount = payableAmount;</span>
+<span class="fc" id="L39">            this.status = status;</span>
+<span class="fc" id="L40">        }</span>
+    }
+
+<span class="fc" id="L43">    public CourseEnrollment(int capacity, long basePrice, boolean advancedCourse) {</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (capacity &lt; 1) throw new IllegalArgumentException(&quot;capacity must be positive&quot;);</span>
+<span class="fc bfc" id="L45" title="All 2 branches covered.">        if (basePrice &lt; 0) throw new IllegalArgumentException(&quot;basePrice cannot be negative&quot;);</span>
+<span class="fc" id="L46">        this.capacity = capacity;</span>
+<span class="fc" id="L47">        this.basePrice = basePrice;</span>
+<span class="fc" id="L48">        this.advancedCourse = advancedCourse;</span>
+<span class="fc" id="L49">    }</span>
+
+    public RegistrationResult register(Participant participant, long nowEpochMinute) {
+<span class="fc" id="L52">        Objects.requireNonNull(participant, &quot;participant&quot;);</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (records.containsKey(participant.getId())) return RegistrationResult.ALREADY_PROCESSED;</span>
+
+<span class="fc" id="L55">        String rejection = validateParticipant(participant);</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">        if (rejection != null) {</span>
+<span class="fc" id="L57">            records.put(participant.getId(), new EnrollmentRecord(participant, 0, Status.REJECTED));</span>
+<span class="fc" id="L58">            audit(&quot;REJECTED:&quot; + participant.getId() + &quot;:&quot; + rejection);</span>
+<span class="fc" id="L59">            return RegistrationResult.REJECTED;</span>
+        }
+
+<span class="fc" id="L62">        long amount = calculatePayableAmount(participant);</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">        if (activeEnrollmentCount() &gt;= capacity) {</span>
+<span class="fc" id="L64">            EnrollmentRecord record = new EnrollmentRecord(participant, amount, Status.WAITLISTED);</span>
+<span class="fc" id="L65">            records.put(participant.getId(), record);</span>
+<span class="fc" id="L66">            waitlist.addLast(participant.getId());</span>
+<span class="fc" id="L67">            audit(&quot;WAITLISTED:&quot; + participant.getId());</span>
+<span class="fc" id="L68">            return RegistrationResult.WAITLISTED;</span>
+        }
+
+<span class="fc" id="L71">        records.put(participant.getId(), new EnrollmentRecord(participant, amount, Status.PENDING_PAYMENT));</span>
+<span class="fc" id="L72">        audit(&quot;PAYMENT_REQUIRED:&quot; + participant.getId() + &quot;:&quot; + amount + &quot;:&quot; + nowEpochMinute);</span>
+<span class="fc" id="L73">        return RegistrationResult.PAYMENT_REQUIRED;</span>
+    }
+
+    /** Returns null when valid, otherwise a stable reason code. */
+    private String validateParticipant(Participant p) {
+        // TARGET: CFG -- intentionally structured for manual CFG and Edge-Pair analysis.
+<span class="fc bfc" id="L79" title="All 2 branches covered.">        if (p.getId().isBlank()) return &quot;EMPTY_ID&quot;;</span>
+<span class="fc bfc" id="L80" title="All 4 branches covered.">        if (p.getAge() &lt; 16 || p.getAge() &gt; 100) return &quot;AGE_OUT_OF_RANGE&quot;;</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">        if (p.isBlacklisted()) return &quot;BLACKLISTED&quot;;</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">        if (p.getCompletedCourses() &lt; 0) return &quot;INVALID_HISTORY&quot;;</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">        if (!p.satisfiesCoursePrerequisite(advancedCourse)) return &quot;PREREQUISITE&quot;;</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">        if (p instanceof ScholarshipParticipant scholarship) {</span>
+<span class="fc bfc" id="L85" title="All 4 branches covered.">            if (scholarship.getScholarshipPercent() &lt; 0 || scholarship.getScholarshipPercent() &gt; 100)</span>
+<span class="fc" id="L86">                return &quot;INVALID_SCHOLARSHIP&quot;;</span>
+        }
+<span class="fc" id="L88">        return null;</span>
+    }
+
+    public long calculatePayableAmount(Participant participant) {
+<span class="fc" id="L92">        Objects.requireNonNull(participant, &quot;participant&quot;);</span>
+<span class="fc" id="L93">        int discount = Math.min(participant.getMaximumDiscountPercent(), 100);</span>
+        // TARGET: CACC -- each clause can independently affect the discount predicate.
+<span class="fc bfc" id="L95" title="All 2 branches covered.">        boolean eligibleForLoyaltyDiscount = participant.getCompletedCourses() &gt; 0</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">                &amp;&amp; participant.hasPassedPlacementTest()</span>
+<span class="fc bfc" id="L97" title="All 4 branches covered.">                &amp;&amp; (participant.getAge() &lt;= 30 || participant instanceof ScholarshipParticipant);</span>
+<span class="fc bfc" id="L98" title="All 2 branches covered.">        if (eligibleForLoyaltyDiscount) discount = Math.min(100, discount + 10);</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">        if (participant instanceof ScholarshipParticipant scholarship) {</span>
+<span class="fc" id="L100">            discount = Math.min(100, Math.max(discount, scholarship.getScholarshipPercent()));</span>
+        }
+<span class="fc" id="L102">        return basePrice - (basePrice * discount / 100);</span>
+    }
+
+    public PaymentResult pay(String participantId, boolean paymentAccepted, long nowEpochMinute) {
+<span class="fc" id="L106">        EnrollmentRecord record = records.get(participantId);</span>
+<span class="fc bfc" id="L107" title="All 6 branches covered.">        if (record == null || record.status != Status.PENDING_PAYMENT &amp;&amp; record.status != Status.LOCKED)</span>
+<span class="fc" id="L108">            return PaymentResult.NOT_PAYABLE;</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">        if (record.status == Status.LOCKED) {</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">            if (nowEpochMinute &lt; record.lockedUntilEpochMinute) return PaymentResult.LOCKED;</span>
+<span class="fc" id="L111">            record.status = Status.PENDING_PAYMENT;</span>
+<span class="fc" id="L112">            audit(&quot;UNLOCKED:&quot; + participantId);</span>
+        }
+<span class="fc bfc" id="L114" title="All 2 branches covered.">        if (paymentAccepted) {</span>
+<span class="fc" id="L115">            record.status = Status.ENROLLED;</span>
+<span class="fc" id="L116">            record.failedAttempts = 0;</span>
+<span class="fc" id="L117">            audit(&quot;PAYMENT_ACCEPTED:&quot; + participantId);</span>
+<span class="fc" id="L118">            return PaymentResult.PAID;</span>
+        }
+<span class="fc" id="L120">        record.failedAttempts++;</span>
+<span class="fc" id="L121">        audit(&quot;PAYMENT_FAILED:&quot; + participantId + &quot;:&quot; + record.failedAttempts);</span>
+<span class="fc bfc" id="L122" title="All 2 branches covered.">        if (record.failedAttempts &gt;= MAX_FAILED_ATTEMPTS) {</span>
+<span class="fc" id="L123">            record.status = Status.LOCKED;</span>
+<span class="fc" id="L124">            record.lockedUntilEpochMinute = nowEpochMinute + LOCK_DURATION_MINUTES;</span>
+<span class="fc" id="L125">            audit(&quot;LOCKED:&quot; + participantId + &quot;:&quot; + record.lockedUntilEpochMinute);</span>
+<span class="fc" id="L126">            return PaymentResult.LOCKED;</span>
+        }
+<span class="fc" id="L128">        return PaymentResult.FAILED;</span>
+    }
+
+    public CancelResult cancel(String participantId) {
+<span class="fc" id="L132">        EnrollmentRecord record = records.get(participantId);</span>
+<span class="fc bfc" id="L133" title="All 8 branches covered.">        if (record == null || (record.status != Status.ENROLLED &amp;&amp; record.status != Status.PENDING_PAYMENT</span>
+<span class="fc" id="L134">                &amp;&amp; record.status != Status.WAITLISTED)) return CancelResult.NOT_CANCELLABLE;</span>
+<span class="fc bfc" id="L135" title="All 2 branches covered.">        boolean refund = record.status == Status.ENROLLED;</span>
+<span class="fc" id="L136">        record.status = Status.CANCELLED;</span>
+<span class="fc" id="L137">        waitlist.remove(participantId);</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">        audit((refund ? &quot;REFUNDED:&quot; : &quot;CANCELLED:&quot;) + participantId);</span>
+<span class="fc bfc" id="L139" title="All 2 branches covered.">        if (refund) promoteNextWaitlisted();</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">        return refund ? CancelResult.REFUNDED : CancelResult.CANCELLED;</span>
+    }
+
+    private void promoteNextWaitlisted() {
+<span class="fc bfc" id="L144" title="All 2 branches covered.">        while (!waitlist.isEmpty()) {</span>
+<span class="fc" id="L145">            String nextId = waitlist.removeFirst();</span>
+<span class="fc" id="L146">            EnrollmentRecord next = records.get(nextId);</span>
+<span class="pc bpc" id="L147" title="2 of 4 branches missed.">            if (next != null &amp;&amp; next.status == Status.WAITLISTED) {</span>
+<span class="fc" id="L148">                next.status = Status.PENDING_PAYMENT;</span>
+<span class="fc" id="L149">                audit(&quot;PROMOTED:&quot; + nextId);</span>
+<span class="fc" id="L150">                return;</span>
+            }
+<span class="nc" id="L152">        }</span>
+<span class="fc" id="L153">    }</span>
+
+    private int activeEnrollmentCount() {
+<span class="fc" id="L156">        int count = 0;</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">        for (EnrollmentRecord record : records.values()) {</span>
+<span class="fc bfc" id="L158" title="All 6 branches covered.">            if (record.status == Status.PENDING_PAYMENT || record.status == Status.ENROLLED</span>
+<span class="fc" id="L159">                    || record.status == Status.LOCKED) count++;</span>
+<span class="fc" id="L160">        }</span>
+<span class="fc" id="L161">        return count;</span>
+    }
+
+<span class="fc" id="L164">    private void audit(String event) { auditLog.add(event); }</span>
+
+    public Status getStatus(String participantId) {
+<span class="fc" id="L167">        EnrollmentRecord record = records.get(participantId);</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">        return record == null ? null : record.status;</span>
+    }
+
+    public long getPayableAmount(String participantId) {
+<span class="fc" id="L172">        EnrollmentRecord record = records.get(participantId);</span>
+<span class="fc bfc" id="L173" title="All 2 branches covered.">        if (record == null) throw new IllegalArgumentException(&quot;unknown participant: &quot; + participantId);</span>
+<span class="fc" id="L174">        return record.payableAmount;</span>
+    }
+
+    public int getFailedAttempts(String participantId) {
+<span class="fc" id="L178">        EnrollmentRecord record = records.get(participantId);</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">        return record == null ? 0 : record.failedAttempts;</span>
+    }
+
+    public long getLockedUntil(String participantId) {
+<span class="fc" id="L183">        EnrollmentRecord record = records.get(participantId);</span>
+<span class="fc bfc" id="L184" title="All 2 branches covered.">        return record == null ? 0 : record.lockedUntilEpochMinute;</span>
+    }
+
+<span class="fc" id="L187">    public List&lt;String&gt; getWaitlistSnapshot() { return List.copyOf(waitlist); }</span>
+<span class="fc" id="L188">    public List&lt;String&gt; getAuditLog() { return Collections.unmodifiableList(auditLog); }</span>
+<span class="fc" id="L189">    public int getCapacity() { return capacity; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

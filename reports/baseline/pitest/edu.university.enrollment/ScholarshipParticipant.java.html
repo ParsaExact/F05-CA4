@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>ScholarshipParticipant.java</h1>
+
+<table class="src">
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package edu.university.enrollment;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/** A participant whose scholarship changes pricing and prerequisite rules. */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public final class ScholarshipParticipant extends Participant {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final int scholarshipPercent;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final boolean prerequisiteWaiver;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public ScholarshipParticipant(String id, int age, int completedCourses,</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                                  boolean blacklisted, boolean placementTestPassed,</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                                  int scholarshipPercent, boolean prerequisiteWaiver) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        super(id, age, completedCourses, blacklisted, placementTestPassed);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.scholarshipPercent = scholarshipPercent;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.prerequisiteWaiver = prerequisiteWaiver;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_16'/>
+16
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_16'>1</a>
+<span>
+1. getScholarshipPercent : replaced int return with 0 for edu/university/enrollment/ScholarshipParticipant::getScholarshipPercent &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>    public int getScholarshipPercent() { return scholarshipPercent; }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_17'/>
+17
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_17'>2</a>
+<span>
+1. hasPrerequisiteWaiver : replaced boolean return with true for edu/university/enrollment/ScholarshipParticipant::hasPrerequisiteWaiver &rarr; SURVIVED<br/>
+2. hasPrerequisiteWaiver : replaced boolean return with false for edu/university/enrollment/ScholarshipParticipant::hasPrerequisiteWaiver &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>    public boolean hasPrerequisiteWaiver() { return prerequisiteWaiver; }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public int getMaximumDiscountPercent() {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_21'/>
+21
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_21'>1</a>
+<span>
+1. getMaximumDiscountPercent : replaced int return with 0 for edu/university/enrollment/ScholarshipParticipant::getMaximumDiscountPercent &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return Math.max(super.getMaximumDiscountPercent(), scholarshipPercent);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public boolean satisfiesCoursePrerequisite(boolean advancedCourse) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_26'/>
+26
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_26'>5</a>
+<span>
+1. satisfiesCoursePrerequisite : removed conditional - replaced equality check with true &rarr; KILLED<br/>
+2. satisfiesCoursePrerequisite : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+3. satisfiesCoursePrerequisite : removed conditional - replaced equality check with true &rarr; KILLED<br/>
+4. satisfiesCoursePrerequisite : replaced boolean return with true for edu/university/enrollment/ScholarshipParticipant::satisfiesCoursePrerequisite &rarr; KILLED<br/>
+5. satisfiesCoursePrerequisite : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return super.satisfiesCoursePrerequisite(advancedCourse) || prerequisiteWaiver;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7c91fe86_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7c91fe86_16'>16</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_16'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getScholarshipPercent<br/><b>Killed by : </b>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:gettersReturnConstructorValues()]</span></span> replaced int return with 0 for edu/university/enrollment/ScholarshipParticipant::getScholarshipPercent &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7c91fe86_17'>17</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_17'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>hasPrerequisiteWaiver<br/><b>Killed by : </b>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:gettersReturnConstructorValues()]</span></span> replaced boolean return with false for edu/university/enrollment/ScholarshipParticipant::hasPrerequisiteWaiver &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>hasPrerequisiteWaiver<br/><b>Killed by : </b>none</span></span> replaced boolean return with true for edu/university/enrollment/ScholarshipParticipant::hasPrerequisiteWaiver &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=edu.university.enrollment.ScholarshipParticipant,-method=hasPrerequisiteWaiver,-methodDesc=()Z],-indexes=[5],-mutator=org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=edu.university.enrollment.ScholarshipParticipant,-method=hasPrerequisiteWaiver,-methodDesc=()Z],-indexes=[5],-mutator=org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=edu.university.enrollment.ScholarshipParticipant,-method=hasPrerequisiteWaiver,-methodDesc=()Z],-indexes=[5],-mutator=org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:gettersReturnConstructorValues()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7c91fe86_21'>21</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_21'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getMaximumDiscountPercent<br/><b>Killed by : </b>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:highScholarshipOverridesBaselineDiscount()]</span></span> replaced int return with 0 for edu/university/enrollment/ScholarshipParticipant::getMaximumDiscountPercent &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7c91fe86_26'>26</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7c91fe86_26'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>satisfiesCoursePrerequisite<br/><b>Killed by : </b>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:passedPlacementSatisfiesAdvancedCourseWithoutWaiver()]</span></span> removed conditional - replaced equality check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>satisfiesCoursePrerequisite<br/><b>Killed by : </b>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:waiverSatisfiesAdvancedPrerequisiteWithoutPlacementTest()]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>satisfiesCoursePrerequisite<br/><b>Killed by : </b>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:withoutWaiverFailedPlacementDoesNotSatisfyAdvancedCourse()]</span></span> removed conditional - replaced equality check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>satisfiesCoursePrerequisite<br/><b>Killed by : </b>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:withoutWaiverFailedPlacementDoesNotSatisfyAdvancedCourse()]</span></span> replaced boolean return with true for edu/university/enrollment/ScholarshipParticipant::satisfiesCoursePrerequisite &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>satisfiesCoursePrerequisite<br/><b>Killed by : </b>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:withoutWaiverFailedPlacementDoesNotSatisfyAdvancedCourse()]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>EXPERIMENTAL_SWITCH</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_IF</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_IF</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:withoutWaiverFailedPlacementDoesNotSatisfyAdvancedCourse()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:passedPlacementSatisfiesAdvancedCourseWithoutWaiver()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:nonAdvancedCourseIsAlwaysSatisfied()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:waiverSatisfiesAdvancedPrerequisiteWithoutPlacementTest()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.CourseEnrollmentTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.CourseEnrollmentTest]/[nested-class:Registration]/[method:prerequisiteIsCheckedBeforeScholarshipPercent()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.CourseEnrollmentTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.CourseEnrollmentTest]/[nested-class:Registration]/[test-template:scholarshipOutsideZeroToHundredIsRejected(int)]/[test-template-invocation:#1] (0 ms)</li><li>edu.university.enrollment.baseline_ai.CourseEnrollmentTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.CourseEnrollmentTest]/[nested-class:Registration]/[test-template:scholarshipOutsideZeroToHundredIsRejected(int)]/[test-template-invocation:#2] (0 ms)</li><li>edu.university.enrollment.baseline_ai.CourseEnrollmentTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.CourseEnrollmentTest]/[nested-class:Registration]/[method:advancedCourseWithPrerequisiteWaiverIsAccepted()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.CourseEnrollmentTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.CourseEnrollmentTest]/[nested-class:Registration]/[test-template:scholarshipBoundsAreAccepted(int)]/[test-template-invocation:#2] (0 ms)</li><li>edu.university.enrollment.baseline_ai.CourseEnrollmentTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.CourseEnrollmentTest]/[nested-class:Registration]/[test-template:scholarshipBoundsAreAccepted(int)]/[test-template-invocation:#1] (0 ms)</li><li>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:gettersReturnConstructorValues()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:highScholarshipOverridesBaselineDiscount()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:scholarshipEqualToBaselineGivesBaseline()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:lowScholarshipKeepsBaselineDiscount()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.ScholarshipParticipantTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.ScholarshipParticipantTest]/[method:scholarshipBelowBaselineWithCompletedCoursesKeepsFifteen()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.CourseEnrollmentTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.CourseEnrollmentTest]/[nested-class:Pricing]/[method:directCalculationIgnoresNegativeScholarship()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.CourseEnrollmentTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.CourseEnrollmentTest]/[nested-class:Pricing]/[method:directCalculationCapsScholarshipAboveHundredPercent()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.CourseEnrollmentTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.CourseEnrollmentTest]/[nested-class:Pricing]/[method:hundredPercentScholarshipIsFree()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.CourseEnrollmentTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.CourseEnrollmentTest]/[nested-class:Pricing]/[method:scholarshipLargerThanBaselineDominates()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.CourseEnrollmentTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.CourseEnrollmentTest]/[nested-class:Pricing]/[method:scholarshipPlusLoyaltyIsCappedAtOneHundredPercent()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.CourseEnrollmentTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.CourseEnrollmentTest]/[nested-class:Pricing]/[method:scholarshipBelowLoyaltyKeepsLoyaltyDiscount()] (0 ms)</li><li>edu.university.enrollment.baseline_ai.CourseEnrollmentTest.[engine:junit-jupiter]/[class:edu.university.enrollment.baseline_ai.CourseEnrollmentTest]/[nested-class:Pricing]/[method:scholarshipOverThirtyStillGetsLoyaltyBonus()] (0 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.20.4
+
+</body>
+</html>

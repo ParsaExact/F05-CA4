@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Participant.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Course Enrollment Testing Lab</a> &gt; <a href="index.source.html" class="el_package">edu.university.enrollment</a> &gt; <span class="el_source">Participant.java</span></div><h1>Participant.java</h1><pre class="source lang-java linenums">package edu.university.enrollment;
+
+import java.util.Objects;
+
+/** A person requesting a place in a course. */
+public class Participant {
+    private final String id;
+    private final int age;
+    private final int completedCourses;
+    private final boolean blacklisted;
+    private final boolean placementTestPassed;
+
+    public Participant(String id, int age, int completedCourses,
+<span class="fc" id="L14">                       boolean blacklisted, boolean placementTestPassed) {</span>
+<span class="fc" id="L15">        this.id = Objects.requireNonNull(id, &quot;id&quot;).trim();</span>
+<span class="fc" id="L16">        this.age = age;</span>
+<span class="fc" id="L17">        this.completedCourses = completedCourses;</span>
+<span class="fc" id="L18">        this.blacklisted = blacklisted;</span>
+<span class="fc" id="L19">        this.placementTestPassed = placementTestPassed;</span>
+<span class="fc" id="L20">    }</span>
+
+<span class="fc" id="L22">    public String getId() { return id; }</span>
+<span class="fc" id="L23">    public int getAge() { return age; }</span>
+<span class="fc" id="L24">    public int getCompletedCourses() { return completedCourses; }</span>
+<span class="fc" id="L25">    public boolean isBlacklisted() { return blacklisted; }</span>
+<span class="fc" id="L26">    public boolean hasPassedPlacementTest() { return placementTestPassed; }</span>
+
+    /** Maximum discount available to a regular participant. */
+<span class="fc bfc" id="L29" title="All 2 branches covered.">    public int getMaximumDiscountPercent() { return completedCourses &gt; 0 ? 15 : 5; }</span>
+
+    /** Regular participants must pass the placement test for an advanced course. */
+    public boolean satisfiesCoursePrerequisite(boolean advancedCourse) {
+<span class="fc bfc" id="L33" title="All 4 branches covered.">        return !advancedCourse || placementTestPassed;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
